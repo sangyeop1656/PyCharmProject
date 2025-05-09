@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>{{ contact.name }} 님의 연락처</h1>
+<p><strong>전화번호 : </strong>{{ contact.phone_number }}</p>
+<p><strong>이메일 : </strong>{{ contact.email }}</p>
+<p><strong>특이사항 : </strong>{{ contact.memo }}</p>
+<p><strong>등록일자 : </strong>{{ contact.pub_date }}</p>
+<form method="post" action="{% url 'contacts:delete_contact' contact.id %}">
+{% csrf_token %}
+<button type="submit" onclick="return confirm('정말 삭제하시겠습니까?')">삭제하기</button>
+</form>
+<a href="{% url 'contacts:index' %}">목록으로 돌아가기</a>
+</body>
+</html>

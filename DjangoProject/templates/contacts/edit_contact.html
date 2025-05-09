@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>{{ contact.name }} 님의 연락처 수정</h1>
+<form method="post" action="{% url 'contacts:edit_contact' contact.id %}">
+{% csrf_token %}
+<p>
+<label for="id_name">이름:</label><br>
+<input type="text" id="id_name" name="name" value="{{ contact.name }}" required>
+contact 변수로 부터 받은 속성값을 지정
+</p>
+<p>
+<label for="id_phone_number">전화번호:</label><br>
+<input type="text" id="id_phone_number" name="phone_number" value="{{ contact.phone_number }}" required>
+</p>
+<p>
+<label for="id_email">이메일:</label><br>
+<input type="email" id="id_email" name="email" value="{{ contact.email }}">
+</p>
+<p>
+<label for="id_memo">특이사항:</label><br>
+<textarea id="id_memo" name="memo" rows="5" cols="30">{{ contact.memo }}</textarea>
+</p>
+</form>
+<button type="submit">저장</button>
+<a href="{% url 'contacts:detail' contact.id %}">취소</a>
+</body>
+</html>

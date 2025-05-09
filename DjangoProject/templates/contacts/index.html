@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>연락처 목록</title>
+</head>
+<body>
+<h1>연락처 목록</h1>
+{% if contacts %}
+<ul>
+    {% for contact in contacts %}
+    <li><a href="/contacts/{{ contact.id }}/">{{ contact.name }}</a> : {{ contact.phone_number }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>등록된 연락처가 없습니다.</p>
+{% endif %}
+<a href="{% url 'contacts:add_contact' %}">연락처 추가하기</a>
+</body>
+</html>
