@@ -1,10 +1,14 @@
 from django.contrib import admin
 from django.urls import path
-from mainpage import views  # 앱에서 뷰 불러오기
+from django.contrib.auth import views as auth_views
+from mainpage import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),  # 루트 경로 연결
-
+    path('', views.home, name='home'),
     path('intro/', views.intro, name='intro'),
+
+    # 로그인/로그아웃 기능 추가
+    path('login/', auth_views.LoginView.as_view(template_name='mainpage/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
 ]
