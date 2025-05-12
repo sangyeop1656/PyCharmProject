@@ -1,94 +1,144 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Main</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #e6e6e6;
-            margin: 0;
-            padding: 0;
-        }
-        .header {
-            background-color: #1f4e79;
-            color: white;
-            padding: 20px;
-            font-size: 24px;
-        }
-        .buttons {
-            display: flex;
-            justify-content: start;
-            gap: 10px;
-            padding: 20px;
-            background-color: #f0f0f0;
-        }
-        .buttons button {
-            padding: 15px 30px;
-            font-size: 16px;
-            border-radius: 10px;
-            border: 2px solid #1f4e79;
-            background-color: white;
-            cursor: pointer;
-        }
-        .main-table {
-            margin: 20px;
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            width: fit-content;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 12px;
-            text-align: center;
-        }
-        th {
-            background-color: #1f4e79;
-            color: white;
-        }
-        .month-label {
-            text-align: right;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Main</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6e6e6;
+      margin: 0;
+    }
+
+    /* ===== 상단 네비게이션 ===== */
+    .topnav {
+      background-color: #0c3c74;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .topnav a {
+      color: white;
+      padding: 20px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .topnav a:hover {
+      background-color: #1f4e79;
+    }
+
+    .topnav .search {
+      margin-left: auto;
+      font-size: 18px;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    /* ===== 제목 영역 ===== */
+    .header {
+      background-color: #1f4e79;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+    }
+
+    /* ===== 버튼 영역 ===== */
+    .buttons {
+      display: flex;
+      justify-content: start;
+      gap: 10px;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    .buttons button {
+      padding: 15px 30px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #1f4e79;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    /* ===== 달력 영역 ===== */
+    .main-table {
+      margin: 20px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .month-label {
+      text-align: right;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1f4e79;
+      color: white;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="header">학과 안내 프로그램 (로고)</div>
+  <!-- 네비게이션 바 -->
+  <div class="topnav">
+    <a href="#">청주대소개</a>
+    <a href="#">입학안내</a>
+    <a href="#">대학·대학원</a>
+    <a href="#">학사안내</a>
+    <a href="#">캠퍼스생활</a>
+    <a href="#">소통공간</a>
+    <div class="search">🔍</div>
+  </div>
 
-    <div class="buttons">
-        <button>자리예약</button>
-        <button>캘린더</button>
-        <button>학과 설명</button>
-    </div>
+  <!-- 메인 제목 -->
+  <div class="header">학과 안내 프로그램 (로고)</div>
 
-    <div class="main-table">
-        <div class="month-label">1월</div>
-        <table>
-            <tr>
-                <th>월</th>
-                <th>화</th>
-                <th>수</th>
-                <th>목</th>
-                <th>금</th>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td>
-            </tr>
-        </table>
-    </div>
+  <!-- 버튼 -->
+  <div class="buttons">
+    <button>자리예약</button>
+    <button>캘린더</button>
+    <button>학과 설명</button>
+  </div>
+
+  <!-- 달력 -->
+  <div class="main-table">
+    <div class="month-label">1월</div>
+    <table>
+      <tr>
+        <th>월</th>
+        <th>화</th>
+        <th>수</th>
+        <th>목</th>
+        <th>금</th>
+      </tr>
+      <tr>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    </table>
+  </div>
 
 </body>
 </html>
