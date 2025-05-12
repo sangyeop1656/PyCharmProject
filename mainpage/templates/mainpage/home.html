@@ -13,28 +13,42 @@
     /* ===== 상단 네비게이션 ===== */
     .topnav {
       background-color: #0c3c74;
-      overflow: hidden;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       padding: 0 20px;
     }
 
-    .topnav a {
+    .nav-left a {
       color: white;
       padding: 20px;
       text-decoration: none;
       font-size: 16px;
     }
 
-    .topnav a:hover {
+    .nav-left a:hover {
       background-color: #1f4e79;
     }
 
-    .topnav .search {
-      margin-left: auto;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search {
       font-size: 18px;
-      padding: 20px;
+      color: white;
       cursor: pointer;
+    }
+
+    .login-btn {
+      padding: 8px 16px;
+      background-color: white;
+      color: #0c3c74;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
     }
 
     /* ===== 제목 영역 ===== */
@@ -98,13 +112,19 @@
 
   <!-- 네비게이션 바 -->
   <div class="topnav">
-    <a href="#">청주대소개</a>
-    <a href="#">입학안내</a>
-    <a href="#">대학·대학원</a>
-    <a href="#">학사안내</a>
-    <a href="#">캠퍼스생활</a>
-    <a href="#">소통공간</a>
-    <div class="search">🔍</div>
+    <div class="nav-left">
+      <a href="#">과소개</a>
+      <a href="#">입학안내</a>
+      <a href="#">대학·대학원</a>
+      <a href="#">학사안내</a>
+      <a href="#">캠퍼스생활</a>
+      <a href="#">소통공간</a>
+    </div>
+
+    <div class="nav-right">
+      <span class="search">🔍</span>
+      <a href="#" class="login-btn">로그인</a>
+    </div>
   </div>
 
   <!-- 메인 제목 -->
@@ -114,7 +134,7 @@
   <div class="buttons">
     <button>자리예약</button>
     <button>캘린더</button>
-    <button>학과 설명</button>
+    <a href="{% url 'intro' %}"><button>학과 설명</button></a>
   </div>
 
   <!-- 달력 -->
