@@ -16,20 +16,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
-
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
 # Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-p_xl=$m@&&w1flw150ox^_vrh5@7xit$9znsd&6+pt*21!t-+$'
-
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
 ALLOWED_HOSTS = []
 
 # Application definition
@@ -40,7 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'mainpage',
+    'mainpage',  # 사용자 앱 등록
 ]
 
 MIDDLEWARE = [
@@ -55,11 +48,16 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'WebProject.urls'
 
+# ✅ 로그인/로그아웃 후 리다이렉트 경로 설정
+LOGIN_REDIRECT_URL = '/home/'
+LOGOUT_REDIRECT_URL = '/login/'
+
+# ✅ 템플릿 설정
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'mainpage/templates'],
-        'APP_DIRS': True,
+        'DIRS': [BASE_DIR / 'templates'],  # (루트 templates 폴더 사용할 경우)
+        'APP_DIRS': True,  # 앱 내부 templates 폴더 자동 인식
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
@@ -72,7 +70,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'WebProject.wsgi.application'
 
-# Database
+# Database 설정 (기본 SQLite)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -80,31 +78,22 @@ DATABASES = {
     }
 }
 
-# Password validation
+# 비밀번호 유효성 검사
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',},
 ]
 
-# Internationalization
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'UTC'
+# ✅ 한국어 설정 (한글 깨짐 방지)
+LANGUAGE_CODE = 'ko-kr'
+
+# ✅ 시간대 설정 (한국 시간)
+TIME_ZONE = 'Asia/Seoul'
+
 USE_I18N = True
 USE_TZ = True
 
-# Default primary key field type
+# 기본 기본 키 필드 타입
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
-

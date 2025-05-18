@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -49,6 +50,8 @@
       border-radius: 6px;
       font-weight: bold;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
 
     /* ===== 제목 영역 ===== */
@@ -68,7 +71,7 @@
       background-color: #f0f0f0;
     }
 
-    .buttons button {
+    .buttons button, .buttons a button {
       padding: 15px 30px;
       font-size: 16px;
       border-radius: 10px;
@@ -112,27 +115,28 @@
 
   <!-- 네비게이션 바 -->
   <div class="topnav">
-  <div class="nav-left">
-    <a href="#">과소개</a>
-    <a href="#">입학안내</a>
-    <a href="#">대학·대학원</a>
-    <a href="#">학사안내</a>
-    <a href="#">캠퍼스생활</a>
-    <a href="#">소통공간</a>
-  </div>
+    <div class="nav-left">
+      <a href="#">과소개</a>
+      <a href="#">입학안내</a>
+      <a href="#">대학·대학원</a>
+      <a href="#">학사안내</a>
+      <a href="#">캠퍼스생활</a>
+      <a href="#">소통공간</a>
+    </div>
 
-  <!-- ✅ 이 부분만 남기세요 -->
-  <div class="nav-right">
-    <span class="search">🔍</span>
-    {% if user.is_authenticated %}
-      <a href="{% url 'logout' %}" class="login-btn">로그아웃</a>
-    {% else %}
-      <a href="{% url 'login' %}" class="login-btn">로그인</a>
-      <a href="{% url 'signup' %}" class="login-btn">회원가입</a>
-    {% endif %}
+    <div class="nav-right">
+      <span class="search">🔍</span>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="login-btn">로그아웃</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="login-btn">로그인</a>
+        <a href="{% url 'signup' %}" class="login-btn">회원가입</a>
+      {% endif %}
+    </div>
   </div>
-</div>
-
 
   <!-- 메인 제목 -->
   <div class="header">학과 안내 프로그램 (로고)</div>

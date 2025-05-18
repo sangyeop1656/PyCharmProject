@@ -1,33 +1,24 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <title>로그인</title>
-  <style>
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background-color: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
+{% extends "mainpage/base.html" %}
 
+{% block title %}로그인{% endblock %}
+
+{% block content %}
+  <style>
     .login-box {
       background: white;
       padding: 30px;
       border-radius: 8px;
       box-shadow: 0 0 10px rgba(0,0,0,0.1);
       width: 300px;
+      margin: 50px auto;
     }
 
-    h2 {
+    .login-box h2 {
       text-align: center;
       margin-bottom: 25px;
     }
 
-    input {
+    .login-box input {
       width: 100%;
       padding: 10px;
       margin-bottom: 16px;
@@ -36,7 +27,7 @@
       box-sizing: border-box;
     }
 
-    button {
+    .login-box button {
       width: 100%;
       padding: 10px;
       background-color: #3b82f6;
@@ -47,19 +38,55 @@
       cursor: pointer;
     }
 
-    button:hover {
+    .login-box button:hover {
       background-color: #2563eb;
     }
+
+    .login-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .signup-btn {
+      background-color: transparent;
+      border: none;
+      color: #3b82f6;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      font-size: 12px;
+    }
   </style>
-</head>
-<body>
+
   <div class="login-box">
     <h2>로그인</h2>
     <form method="post">
       {% csrf_token %}
       {{ form.as_p }}
+
+      {% if form.errors %}
+        <ul class="errorlist">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
       <button type="submit">로그인</button>
     </form>
+
+    <!-- ✅ 아래 추가된 영역 -->
+    <div class="login-bottom">
+      <span>아이디/비밀번호 찾기 🔍</span>
+      <a href="{% url 'signup' %}" class="signup-btn">회원가입</a>
+    </div>
   </div>
-</body>
-</html>
+{% endblock %}
